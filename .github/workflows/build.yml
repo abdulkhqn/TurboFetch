@@ -20,7 +20,7 @@ jobs:
           TURBOFETCH_KEY_ALIAS: turbofetch
         run: |
           mkdir -p project && unzip -o TurboFetch-v1-GitHub-Upload.zip -d project
-          echo "$TURBOFETCH_KEYSTORE_BASE64" | base64 -d > $RUNNER_TEMP/turbofetch.p12
+          if [ -f keystore.enc ]; then openssl enc -d -aes-256-cbc -pbkdf2 -in keystore.enc -out $RUNNER_TEMP/turbofetch.p12 -pass pass:"$TURBOFETCH_KEYSTORE_PASSWORD"; else keytool -genkeypair -keystore $RUNNER_TEMP/turbofetch.p12 -storetype PKCS12 -alias turbofetch -keyalg RSA -keysize 2048 -validity 10000 -storepass "$TURBOFETCH_KEYSTORE_PASSWORD" -keypass "$TURBOFETCH_KEY_PASSWORD" -dname "CN=TurboFetch, O=Abdul, C=IN"; openssl enc -aes-256-cbc -pbkdf2 -salt -in $RUNNER_TEMP/turbofetch.p12 -out keystore.enc -pass pass:"$TURBOFETCH_KEYSTORE_PASSWORD"; git config user.name "github-actions"; git config user.email "actions@github.com"; git add keystore.enc; git commit -m "Store encrypted fixed signing key"; git push; fi
           export TURBOFETCH_KEYSTORE_PATH=$RUNNER_TEMP/turbofetch.p12
           cd project && chmod +x gradlew && ./gradlew assembleRelease --stacktrace
       - name: Publish release
