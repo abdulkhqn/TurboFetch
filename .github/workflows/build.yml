@@ -12,13 +12,20 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Unzip and build
+      - name: Unzip and build signed release
+        env:
+          TURBOFETCH_KEYSTORE_BASE64: ${{ secrets.TURBOFETCH_KEYSTORE_BASE64 }}
+          TURBOFETCH_KEYSTORE_PASSWORD: ${{ secrets.TURBOFETCH_KEYSTORE_PASSWORD }}
+          TURBOFETCH_KEY_PASSWORD: ${{ secrets.TURBOFETCH_KEY_PASSWORD }}
+          TURBOFETCH_KEY_ALIAS: turbofetch
         run: |
           mkdir -p project && unzip -o TurboFetch-v1-GitHub-Upload.zip -d project
-          cd project && chmod +x gradlew && ./gradlew assembleDebug --stacktrace
+          echo "$TURBOFETCH_KEYSTORE_BASE64" | base64 -d > $RUNNER_TEMP/turbofetch.p12
+          export TURBOFETCH_KEYSTORE_PATH=$RUNNER_TEMP/turbofetch.p12
+          cd project && chmod +x gradlew && ./gradlew assembleRelease --stacktrace
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
           name: TurboFetch build ${{ github.run_number }}
-          files: project/app/build/outputs/apk/debug/app-debug.apk
+          files: project/app/build/outputs/apk/release/app-release.apk
