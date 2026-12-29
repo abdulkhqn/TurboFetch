@@ -1,1 +1,1 @@
-{"versionCode":12,"versionName":"2.1","apkUrl":"https://github.com/abdulkhqn/TurboFetch/releases/download/build-14/app-release.apk","notes":"Cleaner browser that follows your theme. Fixed repeated Wi-Fi message."}
+{"versionCode":13,"versionName":"2.2","apkUrl":"https://github.com/abdulkhqn/TurboFetch/releases/download/build-15/app-release.apk","notes":"Auto retry for failed downloads. Cancel now asks for confirmation."}
