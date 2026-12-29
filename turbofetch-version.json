@@ -1,1 +1,1 @@
-{"versionCode":14,"versionName":"2.3","apkUrl":"https://github.com/abdulkhqn/TurboFetch/releases/download/build-17/app-release.apk","notes":"Share transfer is now much faster with parallel streams."}
+{"versionCode":15,"versionName":"2.4","apkUrl":"https://github.com/abdulkhqn/TurboFetch/releases/download/build-19/app-release.apk","notes":"Share now uses up to 12 parallel lines. Choose Auto, 4, 8 or 12 in Settings."}
