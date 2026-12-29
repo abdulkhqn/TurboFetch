@@ -1,1 +1,1 @@
-{"versionCode":13,"versionName":"2.2","apkUrl":"https://github.com/abdulkhqn/TurboFetch/releases/download/build-15/app-release.apk","notes":"Auto retry for failed downloads. Cancel now asks for confirmation."}
+{"versionCode":14,"versionName":"2.3","apkUrl":"https://github.com/abdulkhqn/TurboFetch/releases/download/build-17/app-release.apk","notes":"Share transfer is now much faster with parallel streams."}
