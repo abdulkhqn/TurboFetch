@@ -193,6 +193,9 @@ body.liquid .primary,body.liquid .logo{box-shadow:none}
 .share-graph{width:100%;height:52px;display:block;margin-top:8px}
 .share-meta{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:9px;font-variant-numeric:tabular-nums}
 .share-hidden{display:none}
+.share-error{border-color:rgba(255,92,92,.45)}
+.share-error-title{font-size:14px;font-weight:800;color:#ff7a7a;margin-bottom:6px}
+.share-error-msg{font-size:12px;line-height:1.55;color:var(--text)}
 .watch-btn{flex:1;height:38px;border-radius:12px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:750;display:flex;align-items:center;justify-content:center;gap:7px;transition:transform .15s}.watch-btn:active{transform:scale(.97)}.watch-btn svg{width:15px;height:15px}
 .file-icon-btn{border:1px solid transparent;padding:0;position:relative;transition:transform .18s,background .25s,color .25s,border-color .25s,box-shadow .25s}
 .file-icon-btn:active{transform:scale(.92)}
@@ -573,7 +576,7 @@ body.light .settings-list .setting,body.light .settings-list .about-card{backgro
  <div class="completed-list" id="completedList"><div class="glass empty">Completed downloads will appear here.</div></div>
 </section>
 <section class="screen" id="share">
- <h1 class="heading">Share <span>fast</span></h1><p class="subheading">Send files phone to phone, no internet needed.</p><p class="share-version">TurboFetch v3.0.9</p>
+ <h1 class="heading">Share <span>fast</span></h1><p class="subheading">Send files phone to phone, no internet needed.</p><p class="share-version">TurboFetch v3.1.0</p>
  <div class="share-actions">
   <button class="glass share-big" id="shareSendTab"><span class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg></span><div class="sb-title">Send file</div><div class="sb-desc">Pick a file from this phone</div></button>
   <button class="glass share-big" id="shareRecvTab"><span class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></span><div class="sb-title">Receive</div><div class="sb-desc">Get a file from another phone</div></button>
@@ -585,7 +588,7 @@ body.light .settings-list .setting,body.light .settings-list .about-card{backgro
   <label class="field-label" style="text-align:center">Receive</label>
   <div class="share-ip" id="shareMyIp">Finding your Wi-Fi address...</div>
   <img class="share-qr" id="shareQr" alt="Share QR code">
-  <div class="share-qr-note" id="shareQrNote">Ask the sender to scan this QR code. It changes every 30 seconds.</div>
+  <div class="share-qr-note" id="shareQrNote">Ask the sender to scan this QR code. This code stays valid for 5 minutes.</div>
   <div class="share-code" id="shareMyCode">----</div>
   <p class="share-note">Or tell the sender this IP address and code. Both phones must be on the same Wi-Fi, or one phone must turn on its hotspot and the other join it. Received files save in Download/TurboFetch.</p>
   <button class="primary" id="shareStopBtn">Stop receiving</button>
@@ -604,6 +607,10 @@ body.light .settings-list .setting,body.light .settings-list .about-card{backgro
   <button class="primary" id="shareSendBtn">Send file</button>
   <button class="primary" id="shareTestBtn" style="background:var(--panel2);color:var(--text);border:1px solid var(--line);box-shadow:none">Test speed</button>
   <p class="share-note">Both phones must be on the same Wi-Fi, or one phone must turn on its hotspot and the other join it. The receiver must open Share and tap Receive. Scan the QR code shown there, or type the IP and code manually.</p>
+ </div>
+ <div class="glass share-card share-error share-hidden" id="shareErrorCard">
+  <div class="share-error-title">Share problem</div>
+  <div class="share-error-msg" id="shareErrorMsg"></div>
  </div>
  <div class="glass share-card share-hidden" id="shareProgressCard">
   <div class="section-head" style="margin:0"><span class="section-title" id="shareProgTitle">Transferring</span><span class="percent" id="shareProgPct">0%</span></div>
@@ -631,7 +638,7 @@ body.light .settings-list .setting,body.light .settings-list .about-card{backgro
   <div class="glabel">Look</div>
   <div class="glass setting tappable" id="themeRow"><div class="setting-main"><div class="setting-name">Appearance</div><div class="setting-desc">Choose your preferred interface theme.</div></div><button class="pill-btn" id="themeBtn" aria-haspopup="dialog"><svg id="themeBtnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg><span id="themeValue">Dark</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
   <div class="glass setting tappable" id="colorRow"><div class="setting-main"><div class="setting-name">Theme color</div><div class="setting-desc" id="colorDesc">Accent color and Liquid Glass style.</div></div><button class="pill-btn" id="colorBtn" aria-haspopup="dialog"><span class="color-dot" id="colorDot"></span><span id="colorValue">RGB</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
-  <div class="glass setting tappable" id="updateRow"><div class="setting-main"><div class="setting-name">Check for updates <span class="update-badge" id="updateBadge">New</span></div><div class="setting-desc" id="updateDesc">Current version v3.0.9 · Tap to check</div></div><button class="pill-btn" id="updateBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg><span id="updateVersion">v3.0.9</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
+  <div class="glass setting tappable" id="updateRow"><div class="setting-main"><div class="setting-name">Check for updates <span class="update-badge" id="updateBadge">New</span></div><div class="setting-desc" id="updateDesc">Current version v3.1.0 · Tap to check</div></div><button class="pill-btn" id="updateBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg><span id="updateVersion">v3.1.0</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
   <div class="glass setting"><div class="setting-main"><div class="setting-name">Enable background download</div><div class="setting-desc">Keep downloads running when TurboFetch is closed. When off, downloads pause when you leave the app.</div></div><button class="switch on" id="backgroundSwitch" role="switch" aria-checked="true" aria-label="Enable background download"></button></div>
   <div class="glass setting"><div class="setting-main"><div class="setting-name">Auto retry</div><div class="setting-desc">If a download fails or the connection drops, TurboFetch retries it automatically up to 5 times when the network returns.</div></div><button class="switch on" id="autoRetrySwitch" role="switch" aria-checked="true" aria-label="Auto retry"></button></div>
     <div class="glabel">Share</div>
@@ -643,7 +650,7 @@ body.light .settings-list .setting,body.light .settings-list .about-card{backgro
   <div class="glass setting"><div class="setting-main"><div class="setting-name">Auto-check for updates</div><div class="setting-desc">Check automatically when TurboFetch opens.</div></div><button class="switch on" id="autoUpdateSwitch" role="switch" aria-checked="true" aria-label="Auto-check for updates"></button></div>
   <div class="glass setting tappable" id="reportRow"><div class="setting-main"><div class="setting-name">Report a problem</div><div class="setting-desc">Tell us what went wrong. Your report goes straight to the developer.</div></div><button class="pill-btn" id="reportBtn" aria-haspopup="dialog"><span>Report</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
   <div class="glabel">About</div>
-  <div class="glass about-card"><div class="app-logo-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div><div class="about-name">TurboFetch</div><div class="about-version" id="aboutVersion">Version v3.0.9</div><div class="about-tag">Fast multi-part downloads, a built-in browser with ad blocking, and direct file sharing.</div></div>
+  <div class="glass about-card"><div class="app-logo-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div><div class="about-name">TurboFetch</div><div class="about-version" id="aboutVersion">Version v3.1.0</div><div class="about-tag">Fast multi-part downloads, a built-in browser with ad blocking, and direct file sharing.</div></div>
  </div>
 </section>
 </main>
@@ -960,7 +967,7 @@ body.light .settings-list .setting,body.light .settings-list .about-card{backgro
  syncAdShield();
 
  // Check for updates (UI simulation)
- let appVersion='3.0.9',latestVersion='3.0.9',updateState='idle',updateProgress=0,updateTimer=null,autoUpdateOn=true;
+ let appVersion='3.1.0',latestVersion='3.1.0',updateState='idle',updateProgress=0,updateTimer=null,autoUpdateOn=true;
  try{autoUpdateOn=localStorage.getItem('tf-autoupdate')!=='0'}catch(e){}
  const updateIcons={
   download:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>',
@@ -1260,7 +1267,9 @@ body.light .settings-list .setting,body.light .settings-list .about-card{backgro
   if(window.Android&&Android.shareScanQr)Android.shareScanQr();
   else notify('Open TurboFetch app to scan the QR code');
  });
+ function hideShareError(){show('#shareErrorCard',false)}
  window.onShareScanned=function(json){
+  hideShareError();
   try{const d=JSON.parse(json);
    if(d.ip)document.querySelector('#shareIp').value=d.ip;
    if(d.code)document.querySelector('#shareCode').value=d.code;
@@ -1269,10 +1278,12 @@ body.light .settings-list .setting,body.light .settings-list .about-card{backgro
  };
  document.querySelector('#shareSendBtn').addEventListener('click',()=>{
   const v=ipCode();if(!v)return;
+  hideShareError();
   if(window.Android&&Android.shareSend){hist.length=0;Android.shareSend(v.ip,v.code)}
  });
  document.querySelector('#shareTestBtn').addEventListener('click',()=>{
   const v=ipCode();if(!v)return;
+  hideShareError();
   if(window.Android&&Android.shareSpeedTest){hist.length=0;Android.shareSpeedTest(v.ip,v.code)}
  });
  document.querySelector('#shareCancelBtn').addEventListener('click',()=>{
@@ -1300,9 +1311,10 @@ body.light .settings-list .setting,body.light .settings-list .about-card{backgro
    document.querySelector('#shareMyCode').textContent=d.code||'----';
    const qr=document.querySelector('#shareQr');
    if(d.qr){qr.src=d.qr;qr.classList.add('show')}else{qr.removeAttribute('src');qr.classList.remove('show')}
-   document.querySelector('#shareQrNote').textContent=d.qr?('Ask the sender to scan this QR code. New code in '+(d.codeSecondsLeft!=null?d.codeSecondsLeft:30)+' seconds.'):(d.message||'Turn on hotspot or join Wi-Fi, then tap Receive again.');
+   document.querySelector('#shareQrNote').textContent=d.qr?('Ask the sender to scan this QR code. This code is valid for about '+Math.max(1,Math.ceil((d.codeSecondsLeft!=null?d.codeSecondsLeft:300)/60))+' minutes, so there is time to choose a file.'):(d.message||'Turn on hotspot or join Wi-Fi, then tap Receive again.');
    show('#shareProgressCard',false);
   }else if(d.state==='transferring'){
+   hideShareError();
    show('#shareProgressCard',true);
    const pct=d.total?Math.floor(d.done*100/d.total):0;
    document.querySelector('#shareProgTitle').textContent=
@@ -1317,6 +1329,7 @@ body.light .settings-list .setting,body.light .settings-list .about-card{backgro
    document.querySelector('#shareProgEta').textContent=eta;
    hist.push(d.speed||0);if(hist.length>40)hist.shift();drawShareGraph();
   }else if(d.state==='done'||d.state==='testdone'){
+   hideShareError();
    document.querySelector('#shareProgTitle').textContent=
      d.state==='testdone'?'Speed test complete':'Transfer complete';
    document.querySelector('#shareProgPct').innerHTML='<span class="tickpop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>';
@@ -1327,7 +1340,11 @@ body.light .settings-list .setting,body.light .settings-list .about-card{backgro
    hist.push(d.speed||0);drawShareGraph();
   }else if(d.state==='error'){
    show('#shareProgressCard',false);
-   if(d.message)notify(d.message);
+   const em=document.querySelector('#shareErrorMsg');
+   if(em)em.textContent=d.message||'Something went wrong. Keep both phones on the same Wi-Fi or hotspot and try again.';
+   show('#shareErrorCard',true);
+   const ec=document.querySelector('#shareErrorCard');
+   if(ec&&ec.scrollIntoView)ec.scrollIntoView({behavior:'smooth',block:'center'});
   }else if(d.state==='idle'){
    show('#shareProgressCard',false);
   }
