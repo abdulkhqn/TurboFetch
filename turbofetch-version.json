@@ -1,1 +1,2 @@
-{"versionCode":35,"versionName":"3.1.0","apkUrl":"https://github.com/abdulkhqn/TurboFetch/releases/download/build-43/app-release.apk","sizeBytes":1952392,"notes":"Share send fixed: second lane can no longer break transfers, QR code stays valid for 5 minutes, clear error reason."}
+{"versionCode":36,"versionName":"3.1.1","apkUrl":"https://github.com/abdulkhqn/TurboFetch/releases/download/build-44/app-release.apk","sizeBytes":1955036,"notes":"Share reach fixed: QR carries every receiver address and sender tries each one."}
+
