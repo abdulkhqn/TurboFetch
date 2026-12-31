@@ -1,2 +1,1 @@
-{"versionCode":36,"versionName":"3.1.1","apkUrl":"https://github.com/abdulkhqn/TurboFetch/releases/download/build-44/app-release.apk","sizeBytes":1955036,"notes":"Share reach fixed: QR carries every receiver address and sender tries each one."}
-
+{"versionCode":37,"versionName":"3.1.2","apkUrl":"https://github.com/abdulkhqn/TurboFetch/releases/download/build-45/app-release.apk","sizeBytes":1955828,"notes":"Share hotspot-host fixed: sender now connects through hotspot instead of mobile data."}
