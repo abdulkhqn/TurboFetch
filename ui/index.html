@@ -554,7 +554,7 @@ body.light .settings-list .setting,body.light .settings-list .about-card{backgro
   <p class="note">Resume supported · Works in background · No account needed</p>
  </div>
  <section class="dualnet" id="dualNetBox">
-  <div class="dualnet-top"><b>Dual Net Mode</b><span id="dnBadge">BETA</span></div>
+  <div class="dualnet-top"><b>Dual Net Mode</b><span id="dnBadge">ONLINE</span></div>
   <div class="dualnet-status" id="dnStatus">Connect a hotspot and keep SIM data on.</div>
   <div class="dualnet-row">
    <div><small>Hotspot speed</small><b><span id="dnWifi">0.0</span><i> MB/s</i></b></div>
@@ -1150,7 +1150,7 @@ body.light .settings-list .setting,body.light .settings-list .about-card{backgro
   if(es)es.textContent=s.toFixed(1);
   if(et)et.textContent=(w+s).toFixed(1);
   if(st&&dn.status)st.textContent=dn.status;
-  if(bd)bd.textContent=dn.active?'ON · BETA':(dn.enabled?'READY · BETA':'OFF');
+  if(bd)bd.textContent=dn.active?'ONLINE':(dn.enabled?'ONLINE':'OFF');
  }
  window.onNativeDownloads=function(json){
   try{
