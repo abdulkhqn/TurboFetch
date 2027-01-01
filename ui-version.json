@@ -1,7 +1,7 @@
 {
-  "uiVersion": 6,
-  "minVersionCode": 40,
+  "uiVersion": 7,
+  "minVersionCode": 41,
   "sizeBytes": 184499,
-  "sha256": "da9b7a1d3fb82ac21bf246cde1fb2838f224c3017b2c5f971bfe7a4d19d7a431",
+  "sha256": "cf207023b5437e0ce0b7072d27eba518e59a4a69e71263e12602ed6f52705afd",
   "uiUrl": "https://raw.githubusercontent.com/abdulkhqn/TurboFetch/main/ui/index.html"
 }
