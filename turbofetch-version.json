@@ -1,2 +1,1 @@
-{"versionCode":55,"versionName":"3.6.1","apkUrl":"https://github.com/abdulkhqn/TurboFetch/releases/download/build-70/app-release.apk","sizeBytes":3463182,"notes":"Merge fixed, error screen with solution"}
-
+{"versionCode":56,"versionName":"3.6.2","apkUrl":"https://github.com/abdulkhqn/TurboFetch/releases/download/build-71/app-release.apk","sizeBytes":3464902,"notes":"Parallel download, no more 90 percent stall"}
