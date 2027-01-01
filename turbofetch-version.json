@@ -1,2 +1,1 @@
-{"versionCode":50,"versionName":"3.5.0","apkUrl":"https://github.com/abdulkhqn/TurboFetch/releases/download/build-65/app-release.apk","sizeBytes":63748740,"notes":"YouTube and Instagram now download on-device with yt-dlp. Merging fixed."}
-
+{"versionCode":51,"versionName":"3.5.1","apkUrl":"https://github.com/abdulkhqn/TurboFetch/releases/download/build-66/app-release.apk","sizeBytes":56582740,"notes":"Fixed install on 32-bit phones. Future updates download only what changed."}
