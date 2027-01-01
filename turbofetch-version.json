@@ -1,1 +1,2 @@
-{"versionCode":49,"versionName":"3.4.1","apkUrl":"https://github.com/abdulkhqn/TurboFetch/releases/download/build-61/app-release.apk","sizeBytes":3447138,"notes":"YouTube merge downloads now show live progress. New Liquid Glass switch in Settings."}
+{"versionCode":50,"versionName":"3.5.0","apkUrl":"https://github.com/abdulkhqn/TurboFetch/releases/download/build-65/app-release.apk","sizeBytes":63748740,"notes":"YouTube and Instagram now download on-device with yt-dlp. Merging fixed."}
+
