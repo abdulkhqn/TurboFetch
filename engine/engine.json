@@ -1,0 +1,18 @@
+{
+  "cobaltInstances": [
+    "https://api.cobalt.liubquanti.click",
+    "https://rue-cobalt.xenon.zone",
+    "https://cobaltapi.kittycat.boo",
+    "https://dog.kittycat.boo",
+    "https://cobaltapi.squair.xyz",
+    "https://cobaltapi.cjs.nz"
+  ],
+  "cobaltQualities": [
+    "max",
+    "720",
+    "360"
+  ],
+  "instagramUserAgent": "Mozilla/5.0 (Linux; Android 13; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36",
+  "cobaltTimeoutMs": 25000,
+  "shareMaxStreams": 12
+}
