@@ -1,1 +1,1 @@
-{"versionCode":51,"versionName":"3.5.1","apkUrl":"https://github.com/abdulkhqn/TurboFetch/releases/download/build-66/app-release.apk","sizeBytes":56582740,"notes":"Fixed install on 32-bit phones. Future updates download only what changed."}
+{"versionCode":52,"versionName":"3.5.2","apkUrl":"https://github.com/abdulkhqn/TurboFetch/releases/download/build-67/app-release.apk","sizeBytes":56585900,"notes":"Downloads no longer hang on slow networks: auto-retry and resume.","mandatory":true}
