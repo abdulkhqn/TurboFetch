@@ -1,1 +1,1 @@
-{"versionCode":56,"versionName":"3.6.2","apkUrl":"https://github.com/abdulkhqn/TurboFetch/releases/download/build-71/app-release.apk","sizeBytes":3464902,"notes":"Parallel download, no more 90 percent stall"}
+{"versionCode":57,"versionName":"3.6.3","apkUrl":"https://github.com/abdulkhqn/TurboFetch/releases/download/build-72/app-release.apk","sizeBytes":3465718,"notes":"Constant speed, send many files at once"}
