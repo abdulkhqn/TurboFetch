@@ -547,7 +547,19 @@ body.liquid.light .glass,body.liquid.light .download-card,body.liquid.light .com
 body.liquid.light .small-btn,body.liquid.light .pill-btn{background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(255,255,255,.5));border-color:rgba(255,255,255,.9)}
 body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradient(160deg,#ffffff,#eef2ff);border-color:rgba(255,255,255,.9)}
 .yt-range{display:flex;gap:10px;margin:12px 0 4px}.yt-range label{flex:1;font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.6px;text-transform:uppercase}.yt-range input{width:100%;margin-top:6px;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px;color:#fff;font:inherit;font-size:14px;outline:0}.yt-sponsor{display:flex;align-items:center;gap:10px;margin:12px 0 4px;font-size:13px;color:var(--text);cursor:pointer}.yt-sponsor input{width:20px;height:20px;accent-color:var(--accent)}
-.error-box{margin-top:11px;padding:11px;border:1px solid rgba(255,92,92,.45);border-radius:13px;color:#ffb4b4;font-size:12px;line-height:1.55;white-space:pre-line;word-break:break-word}</style>
+.error-box{margin-top:11px;padding:11px;border:1px solid rgba(255,92,92,.45);border-radius:13px;color:#ffb4b4;font-size:12px;line-height:1.55;white-space:pre-line;word-break:break-word}.speed-instant{font-size:10px;color:var(--muted);margin-top:5px;font-variant-numeric:tabular-nums}
+.share-speed-instant{margin-top:2px}
+.settings-list .setting.bench-row{flex-wrap:wrap}
+.bench-result{flex:1 1 100%;border-top:1px solid var(--line);padding-top:12px;margin-top:2px}
+.bench-status{font-size:11px;color:var(--muted);line-height:1.5}
+.bench-line{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font-size:11px;color:var(--muted)}
+.bench-line b{color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bench-note{font-size:10px;color:var(--muted);line-height:1.55;margin-top:8px}
+.bench-bottleneck{margin-top:11px;padding:12px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--line)}
+.bench-bottleneck b{display:block;font-size:12px;color:var(--text);margin-bottom:4px}
+.bench-bottleneck span{font-size:11px;color:var(--muted);line-height:1.55}
+.pill-btn:disabled{opacity:.55}
+</style>
 </head>
 <body>
 <div class="app" id="app">
@@ -590,7 +602,7 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
  <div class="completed-list" id="completedList"><div class="glass empty">Completed downloads will appear here.</div></div>
 </section>
 <section class="screen" id="share">
- <h1 class="heading">Share <span>fast</span></h1><p class="subheading">Send files phone to phone, no internet needed.</p><p class="share-version">TurboFetch v3.6.3</p>
+ <h1 class="heading">Share <span>fast</span></h1><p class="subheading">Send files phone to phone, no internet needed.</p><p class="share-version">TurboFetch v3.6.4</p>
  <div class="share-actions">
   <button class="glass share-big" id="shareSendTab"><span class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg></span><div class="sb-title">Send files</div><div class="sb-desc">Pick one or many files from this phone</div></button>
   <button class="glass share-big" id="shareRecvTab"><span class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></span><div class="sb-title">Receive</div><div class="sb-desc">Get a file from another phone</div></button>
@@ -630,7 +642,8 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
   <div class="section-head" style="margin:0"><span class="section-title" id="shareProgTitle">Transferring</span><span class="percent" id="shareProgPct">0%</span></div>
   <div class="file-name" id="shareProgName" style="margin-top:6px"></div>
   <div class="bar" id="shareProgBarWrap"><div class="track"><i id="shareProgBar"></i></div><span class="bubble" id="shareProgBubble">0%</span></div>
-  <div class="share-speed"><span id="shareSpeedNow">0.0</span> <small>MB/s live speed</small></div>
+  <div class="share-speed"><span id="shareSpeedNow">0.0</span> <small>MB/s average speed</small></div>
+  <div class="speed-instant share-speed-instant" id="shareSpeedInstant" style="display:none"></div>
   <canvas class="share-graph" id="shareGraph" width="640" height="104"></canvas>
   <div class="share-meta"><span id="shareProgSize"></span><span id="shareProgEta"></span></div>
   <div class="actions"><button class="small-btn cancel" id="shareCancelBtn">Cancel transfer</button></div>
@@ -653,7 +666,7 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
   <div class="glass setting tappable" id="themeRow"><div class="setting-main"><div class="setting-name">Appearance</div><div class="setting-desc">Choose your preferred interface theme.</div></div><button class="pill-btn" id="themeBtn" aria-haspopup="dialog"><svg id="themeBtnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg><span id="themeValue">Dark</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
   <div class="glass setting tappable" id="colorRow"><div class="setting-main"><div class="setting-name">Theme color</div><div class="setting-desc" id="colorDesc">Accent color and Liquid Glass style.</div></div><button class="pill-btn" id="colorBtn" aria-haspopup="dialog"><span class="color-dot" id="colorDot"></span><span id="colorValue">RGB</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
   <div class="glass setting"><div class="setting-main"><div class="setting-name">Liquid Glass</div><div class="setting-desc">Turn the whole app into glass — cards, dock and sheets. Smooth, no heavy blur.</div></div><button class="switch" id="liquidGlassSwitch" role="switch" aria-checked="false" aria-label="Liquid Glass"></button></div>
-  <div class="glass setting tappable" id="updateRow"><div class="setting-main"><div class="setting-name">Check for updates <span class="update-badge" id="updateBadge">New</span></div><div class="setting-desc" id="updateDesc">Current version v3.6.3 · Tap to check</div></div><button class="pill-btn" id="updateBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg><span id="updateVersion">v3.6.3</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
+  <div class="glass setting tappable" id="updateRow"><div class="setting-main"><div class="setting-name">Check for updates <span class="update-badge" id="updateBadge">New</span></div><div class="setting-desc" id="updateDesc">Current version v3.6.4 · Tap to check</div></div><button class="pill-btn" id="updateBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg><span id="updateVersion">v3.6.4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
   <div class="glass setting"><div class="setting-main"><div class="setting-name">Enable background download</div><div class="setting-desc">Keep downloads running when TurboFetch is closed. When off, downloads pause when you leave the app.</div></div><button class="switch on" id="backgroundSwitch" role="switch" aria-checked="true" aria-label="Enable background download"></button></div>
   <div class="glass setting"><div class="setting-main"><div class="setting-name">Auto retry</div><div class="setting-desc">If a download fails or the connection drops, TurboFetch retries it automatically up to 5 times when the network returns.</div></div><button class="switch on" id="autoRetrySwitch" role="switch" aria-checked="true" aria-label="Auto retry"></button></div>
   <div class="glass setting"><div class="setting-main"><div class="setting-name">Remove sponsor parts</div><div class="setting-desc">YouTube downloads skip the sponsor section automatically (SponsorBlock).</div></div><button class="switch on" id="sponsorSwitch" role="switch" aria-checked="true" aria-label="Remove sponsor parts"></button></div>
@@ -666,9 +679,10 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
   <div class="glass setting tappable" id="batteryRow"><div class="setting-main"><div class="setting-name">Background downloads</div><div class="setting-desc" id="batteryDesc">Keep downloading when TurboFetch is closed. Tap to allow unrestricted battery use.</div></div><button class="pill-btn" id="batteryBtn"><span id="batteryValue">Allow</span></button></div>
   <div class="glass setting"><div class="setting-main"><div class="setting-name">Auto-check for updates</div><div class="setting-desc">Check automatically when TurboFetch opens.</div></div><button class="switch on" id="autoUpdateSwitch" role="switch" aria-checked="true" aria-label="Auto-check for updates"></button></div>
   <div class="glass setting tappable" id="selfTestRow"><div class="setting-main"><div class="setting-name">Self Test</div><div class="setting-desc">One tap downloads a short 1080p video to check everything works. If it fails, the card shows the problem and solution.</div></div><button class="pill-btn" id="selfTestBtn"><span>Test</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
+  <div class="glass setting tappable bench-row" id="benchmarkRow"><div class="setting-main"><div class="setting-name">Speed benchmark</div><div class="setting-desc">Measure storage, phone and Wi-Fi speed, and see what limits your transfers.</div></div><button class="pill-btn" id="benchmarkBtn"><span id="benchmarkBtnLabel">Run</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button><div class="bench-result" id="benchmarkResult" style="display:none"></div></div>
   <div class="glass setting tappable" id="reportRow"><div class="setting-main"><div class="setting-name">Report a problem</div><div class="setting-desc">Tell us what went wrong. Your report goes straight to the developer.</div></div><button class="pill-btn" id="reportBtn" aria-haspopup="dialog"><span>Report</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
   <div class="glabel">About</div>
-  <div class="glass about-card"><div class="app-logo-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div><div class="about-name">TurboFetch</div><div class="about-version" id="aboutVersion">Version v3.6.3</div><div class="about-tag">Fast multi-part downloads, a built-in browser with ad blocking, and direct file sharing.</div></div>
+  <div class="glass about-card"><div class="app-logo-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div><div class="about-name">TurboFetch</div><div class="about-version" id="aboutVersion">Version v3.6.4</div><div class="about-tag">Fast multi-part downloads, a built-in browser with ad blocking, and direct file sharing.</div></div>
  </div>
 </section>
 </main>
@@ -834,7 +848,7 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
  function runningCount(){return active.filter(d=>d.state==='active').length}
  function promoteQueue(){let changed=false;for(const d of active){if(runningCount()>=maxSim)break;if(d.state==='queued'){d.state='active';changed=true}}return changed}
  function drawGraph(canvas,d){if(!canvas||!d.history||d.history.length<2)return;const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;ctx.clearRect(0,0,W,H);const max=Math.max(8,...d.history)*1.15,step=W/29;const accent=getComputedStyle(document.documentElement).getPropertyValue('--a1').trim()||'#F87171';ctx.beginPath();d.history.forEach((v,i)=>{const x=i*step,y=H-3-(v/max)*(H-8);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle=accent;ctx.lineWidth=2;ctx.lineJoin='round';ctx.stroke();ctx.lineTo((d.history.length-1)*step,H);ctx.lineTo(0,H);ctx.closePath();ctx.globalAlpha=.16;ctx.fillStyle=accent;ctx.fill();ctx.globalAlpha=1}
- function cardHtml(d){const queued=d.state==='queued',paused=d.state==='paused',failed=d.state==='failed';return `<article class="glass download-card${queued?' queued-card':''}" data-id="${d.id}"><div class="file-top">${fileIconBtn(d)}<div class="file-meta"><div class="file-name" title="${esc(cleanName(d))}">${esc(cleanName(d))}</div>${domainOf(d)?`<div class="file-domain">${esc(domainOf(d))}</div>`:''}<div class="file-size size-line">${sizeOf(d)} · ${queued?'Waiting in queue':paused?'Paused':failed?'Failed':(d.merge&&d.status?esc(d.status):'Downloading')}</div></div>${queued?'<span class="queued-badge">Queued</span>':failed?'<span class="queued-badge">Failed</span>':`<div class="percent">${d.progress>=100?'<span class="tickpop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>':Math.floor(d.progress)+'%'}</div>`}</div><div class="bar${d.progress>=100?' done':''}"><div class="track"><i style="width:${Math.min(100,Math.max(0,d.progress))}%"></i></div><span class="bubble" style="left:clamp(18px,${Math.min(100,Math.max(0,d.progress))}%,calc(100% - 18px))">${Math.floor(d.progress)}%</span></div>${queued?'':`<div class="graph-wrap"><div class="graph-label"><span>Live speed</span><span class="graph-speed">${paused?'Paused':failed?'Stopped':d.speed.toFixed(1)+' MB/s'}</span></div><canvas class="speed-graph" width="300" height="38"></canvas></div><div class="parts-label" style="margin-top:10px">${d.parts.length} parallel section${d.parts.length===1?'':'s'}</div><div class="parts">${d.parts.map(p=>`<div class="part"><i style="transform:scaleX(${p/100})"></i></div>`).join('')}</div>`}<div class="download-info"><span class="speed">${queued?'Queued':paused?'Paused':failed?'Failed':d.speed.toFixed(1)+' MB/s'}</span><span class="eta-line">${etaOf(d)}</span></div>${d.error?`<div class="error-box">${esc(d.error)}</div>`:''}<div class="actions">${watchableOf(d)?`<button class="watch-btn" data-action="watch" data-id="${d.id}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>Watch downloaded part</button>`:''}${failed?`<button class="small-btn pause" data-action="retry" data-id="${d.id}">Retry</button><button class="small-btn" data-action="report" data-id="${d.id}">Send report</button>`:queued||d.merge?'':`<button class="small-btn pause" data-action="pause" data-id="${d.id}">${paused?'Resume':'Pause'}</button>`}<button class="small-btn cancel" data-action="cancel" data-id="${d.id}">Cancel</button></div></article>`}
+ function cardHtml(d){const queued=d.state==='queued',paused=d.state==='paused',failed=d.state==='failed';return `<article class="glass download-card${queued?' queued-card':''}" data-id="${d.id}"><div class="file-top">${fileIconBtn(d)}<div class="file-meta"><div class="file-name" title="${esc(cleanName(d))}">${esc(cleanName(d))}</div>${domainOf(d)?`<div class="file-domain">${esc(domainOf(d))}</div>`:''}<div class="file-size size-line">${sizeOf(d)} · ${queued?'Waiting in queue':paused?'Paused':failed?'Failed':(d.merge&&d.status?esc(d.status):'Downloading')}</div></div>${queued?'<span class="queued-badge">Queued</span>':failed?'<span class="queued-badge">Failed</span>':`<div class="percent">${d.progress>=100?'<span class="tickpop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>':Math.floor(d.progress)+'%'}</div>`}</div><div class="bar${d.progress>=100?' done':''}"><div class="track"><i style="width:${Math.min(100,Math.max(0,d.progress))}%"></i></div><span class="bubble" style="left:clamp(18px,${Math.min(100,Math.max(0,d.progress))}%,calc(100% - 18px))">${Math.floor(d.progress)}%</span></div>${queued?'':`<div class="graph-wrap"><div class="graph-label"><span>Average speed</span><span class="graph-speed">${paused?'Paused':failed?'Stopped':d.speed.toFixed(1)+' MB/s'}</span></div><canvas class="speed-graph" width="300" height="38"></canvas></div><div class="parts-label" style="margin-top:10px">${d.parts.length} parallel section${d.parts.length===1?'':'s'}</div><div class="parts">${d.parts.map(p=>`<div class="part"><i style="transform:scaleX(${p/100})"></i></div>`).join('')}</div>`}<div class="download-info"><span class="speed">${queued?'Queued':paused?'Paused':failed?'Failed':d.speed.toFixed(1)+' MB/s avg'}</span><span class="eta-line">${etaOf(d)}</span></div>${(typeof d.speedInstant==='number'&&isFinite(d.speedInstant)&&!queued&&!paused&&!failed)?'<div class="speed-instant">Now: '+d.speedInstant.toFixed(1)+' MB/s</div>':'<div class="speed-instant" style="display:none"></div>'}${d.error?`<div class="error-box">${esc(d.error)}</div>`:''}<div class="actions">${watchableOf(d)?`<button class="watch-btn" data-action="watch" data-id="${d.id}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>Watch downloaded part</button>`:''}${failed?`<button class="small-btn pause" data-action="retry" data-id="${d.id}">Retry</button><button class="small-btn" data-action="report" data-id="${d.id}">Send report</button>`:queued||d.merge?'':`<button class="small-btn pause" data-action="pause" data-id="${d.id}">${paused?'Resume':'Pause'}</button>`}<button class="small-btn cancel" data-action="cancel" data-id="${d.id}">Cancel</button></div></article>`}
  function render(){
   const running=active.filter(d=>d.state!=='queued'),queued=active.filter(d=>d.state==='queued');
   $('#activeCount').textContent=running.length+' ACTIVE';$('#queueCount').textContent=queued.length+' QUEUED';$('#completedCount').textContent=completed.length+' FILES';const sf=$('#statGb');if(sf){const mb=completed.reduce((s,d)=>s+(Number(d.size)||0),0)+active.reduce((s,d)=>s+(Number(d.downloaded)||0),0);sf.textContent=(mb/1024).toFixed(2)}const sp=$('#statParts');if(sp)sp.textContent=parts;
@@ -979,7 +993,7 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
  });
  if(window.visualViewport){const vv=window.visualViewport;let baseH=vv.height;vv.addEventListener('resize',()=>{if(!focusedInput){baseH=Math.max(baseH,vv.height);setKb(false);return}const kbH=baseH-vv.height;if(kbH>120)setKb(true);else if(kbH<40)setKb(false)})}
  // Update progress in place (no full re-render) to avoid jank on low-end phones
- function paintProgress(){document.querySelectorAll('.download-card').forEach(card=>{const d=active.find(x=>x.id===Number(card.dataset.id));if(!d)return;const pc=card.querySelector('.percent');if(pc)pc.textContent=Math.floor(d.progress)+'%';const bar=card.querySelector('.bar .track i');if(bar)bar.style.width=Math.min(100,Math.max(0,d.progress))+'%';const bub=card.querySelector('.bar .bubble');if(bub){bub.textContent=Math.floor(d.progress)+'%';bub.style.left='clamp(18px,'+Math.min(100,Math.max(0,d.progress))+'%,calc(100% - 18px))'}const bw=card.querySelector('.bar');if(bw)bw.classList.toggle('done',d.progress>=100);card.querySelectorAll('.part i').forEach((el,i)=>{el.style.transform='scaleX('+((d.parts[i]||0)/100)+')'});const info=card.querySelectorAll('.download-info span');if(info[0])info[0].textContent=d.state==='paused'?'Paused':d.speed.toFixed(1)+' MB/s';if(info[1])info[1].textContent=etaOf(d);const sl=card.querySelector('.size-line');if(sl)sl.textContent=sizeOf(d)+' · '+(d.state==='paused'?'Paused':d.state==='failed'?'Failed':'Downloading');const fn=card.querySelector('.file-name');if(fn&&fn.textContent!==cleanName(d))fn.textContent=cleanName(d);const gs=card.querySelector('.graph-speed');if(gs)gs.textContent=d.state==='paused'?'Paused':d.speed.toFixed(1)+' MB/s';drawGraph(card.querySelector('.speed-graph'),d)})}
+ function paintProgress(){document.querySelectorAll('.download-card').forEach(card=>{const d=active.find(x=>x.id===Number(card.dataset.id));if(!d)return;const pc=card.querySelector('.percent');if(pc)pc.textContent=Math.floor(d.progress)+'%';const bar=card.querySelector('.bar .track i');if(bar)bar.style.width=Math.min(100,Math.max(0,d.progress))+'%';const bub=card.querySelector('.bar .bubble');if(bub){bub.textContent=Math.floor(d.progress)+'%';bub.style.left='clamp(18px,'+Math.min(100,Math.max(0,d.progress))+'%,calc(100% - 18px))'}const bw=card.querySelector('.bar');if(bw)bw.classList.toggle('done',d.progress>=100);card.querySelectorAll('.part i').forEach((el,i)=>{el.style.transform='scaleX('+((d.parts[i]||0)/100)+')'});const info=card.querySelectorAll('.download-info span');if(info[0])info[0].textContent=d.state==='paused'?'Paused':d.state==='failed'?'Failed':d.speed.toFixed(1)+' MB/s avg';const si=card.querySelector('.speed-instant');if(si){const showInst=typeof d.speedInstant==='number'&&isFinite(d.speedInstant)&&d.state!=='paused'&&d.state!=='failed'&&d.state!=='queued';si.style.display=showInst?'':'none';if(showInst)si.textContent='Now: '+d.speedInstant.toFixed(1)+' MB/s'}if(info[1])info[1].textContent=etaOf(d);const sl=card.querySelector('.size-line');if(sl)sl.textContent=sizeOf(d)+' · '+(d.state==='paused'?'Paused':d.state==='failed'?'Failed':'Downloading');const fn=card.querySelector('.file-name');if(fn&&fn.textContent!==cleanName(d))fn.textContent=cleanName(d);const gs=card.querySelector('.graph-speed');if(gs)gs.textContent=d.state==='paused'?'Paused':d.speed.toFixed(1)+' MB/s';drawGraph(card.querySelector('.speed-graph'),d)})}
  function playDoneSound(){if(!soundOn)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ctx=playDoneSound.ctx||(playDoneSound.ctx=new AC());if(ctx.state==='suspended')ctx.resume();[880,1320].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.12,ctx.currentTime+i*.16);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.16+.28);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.16);o.stop(ctx.currentTime+i*.16+.3)})}catch(e){}}
  function showCompleteNotif(d){if(!notifyOn)return;$('#notifBody').textContent=d.name+' · saved to '+folderPath;const b=$('#notifBanner');b.classList.add('show');playDoneSound();clearTimeout(notifTimer);notifTimer=setTimeout(()=>b.classList.remove('show'),4500)}
  $('#notifBanner').addEventListener('click',()=>$('#notifBanner').classList.remove('show'));
@@ -1015,7 +1029,7 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
  syncAdShield();
 
  // Check for updates (UI simulation)
- let appVersion='3.6.3',latestVersion='3.6.3',updateState='idle',updateProgress=0,updateTimer=null,autoUpdateOn=true;
+ let appVersion='3.6.4',latestVersion='3.6.4',updateState='idle',updateProgress=0,updateTimer=null,autoUpdateOn=true;
  try{autoUpdateOn=localStorage.getItem('tf-autoupdate')!=='0'}catch(e){}
  const updateIcons={
   download:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>',
@@ -1071,6 +1085,22 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
  // Report a problem (v1.4)
  let reportCategory='Download',reportSending=false;
  $('#selfTestRow').addEventListener('click',()=>{if(window.Android&&Android.startSelfTest){try{Android.startSelfTest();notify('Self Test started: downloading 1080p test video');const h=document.querySelector('[data-screen="home"]');if(h)h.click()}catch(e){notify('Self Test could not start')}}else notify('Self Test is available in the TurboFetch app')});
+
+ let benchmarkRunning=false;
+ function benchVal(v){return (typeof v==='number'&&isFinite(v)&&v>0)?v.toFixed(1)+' MB/s':'Not available'}
+ function setBenchmarkRunning(on,label){benchmarkRunning=on;const b=$('#benchmarkBtn');if(b)b.disabled=on;const l=$('#benchmarkBtnLabel');if(l)l.textContent=label}
+ function benchmarkGo(){if(benchmarkRunning)return;const box=$('#benchmarkResult');if(window.Android&&Android.startBenchmark){let started=false;try{started=Android.startBenchmark()}catch(e){}if(started===false){notify('Benchmark is already running');return}setBenchmarkRunning(true,'Running...');if(box){box.style.display='';box.innerHTML='<div class="bench-status">Starting benchmark...</div>'}}else notify('Speed benchmark is available in the TurboFetch app')}
+ $('#benchmarkRow').addEventListener('click',benchmarkGo);
+ window.onBenchmarkResult=function(json){let d;try{d=typeof json==='string'?JSON.parse(json):json}catch(e){return}const box=$('#benchmarkResult');if(!box||!d)return;box.style.display='';
+  if(d.state==='running'){setBenchmarkRunning(true,'Running...');box.innerHTML='<div class="bench-status">'+esc(d.message||'Running benchmark...')+'</div>';return}
+  setBenchmarkRunning(false,'Run again');
+  if(d.state==='error'){box.innerHTML='<div class="bench-status">'+esc(d.message||'Benchmark could not finish. Please try again.')+'</div>';return}
+  const wifi=(typeof d.wifiLinkMbps==='number'&&d.wifiLinkMbps>0)?(d.wifiLinkMbps+' Mbps'+(d.wifiBand?' · '+d.wifiBand:'')+(d.wifiFrequencyMhz>0?' ('+d.wifiFrequencyMhz+' MHz)':'')):'Not available';
+  const line=(label,value)=>'<div class="bench-line"><span>'+label+'</span><b>'+esc(value)+'</b></div>';
+  box.innerHTML=line('Storage write',benchVal(d.storageWrite))+line('Storage read',benchVal(d.storageRead))+line('Inside this phone, 1 line',benchVal(d.loopback1))+line('Inside this phone, 2 lines',benchVal(d.loopback2))+line('Inside this phone, 4 lines',benchVal(d.loopback4))+line('Wi-Fi link',wifi)
+   +'<div class="bench-note">The inside-this-phone test moves data within this phone only, with no Wi-Fi involved. It shows how fast this phone itself can push data.</div>'
+   +(d.bottleneckTitle?'<div class="bench-bottleneck"><b>'+esc(d.bottleneckTitle)+'</b><span>'+esc(d.bottleneckText||'')+'</span></div>':'')
+   +(d.note?'<div class="bench-note">'+esc(d.note)+'</div>':'')};
  $('#reportRow').addEventListener('click',()=>showSheet($('#reportSheet')));
  document.querySelectorAll('#reportChips .report-chip').forEach(c=>c.addEventListener('click',()=>{reportCategory=c.dataset.category;document.querySelectorAll('#reportChips .report-chip').forEach(x=>x.classList.toggle('selected',x===c))}));
  function setReportSending(on){reportSending=on;const b=$('#reportSend');b.disabled=on;b.textContent=on?'Opening email...':'Send report'}
@@ -1107,7 +1137,8 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
   shareStreamsRow:'<path d="M8.5 12.5 15.5 6M8.5 12.5l7 5.5"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="5" r="2.6"/><circle cx="18" cy="19" r="2.6"/>',
   batteryRow:'<rect x="3" y="8" width="15" height="8" rx="2"/><path d="M21 11v2M6 11v2M9.5 11v2"/>',
   autoUpdateSwitch:'<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/>',
-  reportRow:'<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/><path d="M9 11h6M9 14h3"/>'};
+  reportRow:'<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/><path d="M9 11h6M9 14h3"/>',
+  benchmarkRow:'<path d="M5 20v-6M12 20V10M19 20V4"/>'};
   Object.keys(I).forEach(id=>{const el=document.getElementById(id);if(!el)return;const row=el.classList.contains('setting')?el:el.closest('.setting');if(!row||row.querySelector('.ric'))return;const sp=document.createElement('span');sp.className='ric';sp.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+I[id]+'</svg>';row.insertBefore(sp,row.firstChild)});
  })();
  syncHomeChips();
@@ -1119,7 +1150,7 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
    ['Share','shareStreamsRow','wifiDirectRow','turboLaneRow'],
    ['Browser & alerts','adBlockSwitch','notifySwitch','soundSwitch','batteryRow','autoUpdateSwitch'],
    ['Look','themeRow','colorRow'],
-   ['About','updateRow','autoReportSwitch','selfTestRow','reportRow']];
+   ['About','updateRow','autoReportSwitch','selfTestRow','benchmarkRow','reportRow']];
   seq.forEach(g=>{const lab=document.createElement('div');lab.className='glabel';lab.textContent=g[0];list.appendChild(lab);g.slice(1).forEach(id=>{const r=rowOf(id);if(r)list.appendChild(r)})});
   const about=list.querySelector('.about-card');if(about)list.appendChild(about);
  })();
@@ -1181,6 +1212,12 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
  }
  window.onNativeSettings=function(json){try{applyNativeSettings(JSON.parse(json))}catch(e){}syncBatteryRow()};
  let lastNativeSig='';
+ let lastProgressPaint=0,progressPaintTimer=null;
+ // Progress repaints are throttled to about twice a second: native can
+ // push updates much faster than the eye (or a low-end phone) needs.
+ // A trailing paint always shows the newest values.
+ function paintProgressThrottled(){const wait=500-(Date.now()-lastProgressPaint);if(wait<=0){lastProgressPaint=Date.now();paintProgress()}else if(!progressPaintTimer){progressPaintTimer=setTimeout(()=>{progressPaintTimer=null;lastProgressPaint=Date.now();paintProgress()},wait)}}
+ function cancelProgressPaint(){if(progressPaintTimer){clearTimeout(progressPaintTimer);progressPaintTimer=null}lastProgressPaint=Date.now()}
  function updateDualNet(dn){
   if(!dn)return;
   const w=Number(dn.wifiMbps)||0,s=Number(dn.simMbps)||0;
@@ -1199,13 +1236,14 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
    const sig=nextActive.map(d=>d.id+':'+d.state+':'+(d.parts?d.parts.length:0)).join(',')+'|'+nextCompleted.map(d=>d.id).join(',');
    if(sig===lastNativeSig&&active.length===nextActive.length){
     // Same cards: update values in place and repaint progress only (no jank).
-    nextActive.forEach((nd,i)=>{Object.assign(active[i],nd)});
-    paintProgress();
+    nextActive.forEach((nd,i)=>{Object.assign(active[i],nd);if(nd.speedInstant===undefined)delete active[i].speedInstant});
+    paintProgressThrottled();
     return;
    }
    lastNativeSig=sig;
    active.length=0;nextActive.forEach(d=>active.push(d));
    completed.length=0;nextCompleted.forEach(d=>completed.push(d));
+   cancelProgressPaint();
    render();
   }catch(e){}
  };
@@ -1370,8 +1408,8 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
     count>1?('Send '+count+' files'):'Send file';
   }catch(e){}
  };
- window.onShareState=function(json){
-  let d;try{d=JSON.parse(json)}catch(e){return}
+ let lastSharePaint=0,sharePaintTimer=null,pendingShareState=null;
+ function applyShareState(d){
   if(d.state==='waiting'){
    hideShareError();
    show('#shareRecvCard',true);
@@ -1392,6 +1430,7 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
    document.querySelector('#shareProgPct').textContent=pct+'%';
    document.querySelector('#shareProgBar').style.width=pct+'%';const bub=document.querySelector('#shareProgBubble');if(bub){bub.textContent=pct+'%';bub.style.left='clamp(18px,'+pct+'%,calc(100% - 18px))'}const bw=document.querySelector('#shareProgBarWrap');if(bw)bw.classList.toggle('done',pct>=100);const ss=document.querySelector('#statSpeed');if(ss&&d.speed)ss.textContent=Math.round(d.speed);
    document.querySelector('#shareSpeedNow').textContent=(d.speed||0).toFixed(1);
+   const siEl=document.querySelector('#shareSpeedInstant');if(siEl){const showInst=typeof d.speedInstant==='number'&&isFinite(d.speedInstant);siEl.style.display=showInst?'':'none';if(showInst)siEl.textContent='Now: '+d.speedInstant.toFixed(1)+' MB/s'}
    document.querySelector('#shareProgSize').textContent=fmtBytes(d.done)+' / '+fmtBytes(d.total);
    let eta='';
    if(d.eta>=0){const sec=Math.ceil(d.eta);eta=sec<60?sec+' sec left':Math.floor(sec/60)+' min '+(sec%60)+' sec left'}
@@ -1404,6 +1443,7 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
    document.querySelector('#shareProgPct').innerHTML='<span class="tickpop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>';
    document.querySelector('#shareProgBar').style.width='100%';const bub2=document.querySelector('#shareProgBubble');if(bub2){bub2.textContent='100%';bub2.style.left='calc(100% - 18px)'}const bw2=document.querySelector('#shareProgBarWrap');if(bw2)bw2.classList.add('done');
    document.querySelector('#shareSpeedNow').textContent=(d.speed||0).toFixed(1);
+   const siDone=document.querySelector('#shareSpeedInstant');if(siDone)siDone.style.display='none';
    document.querySelector('#shareProgEta').textContent=
      'Average '+(d.speed||0).toFixed(1)+' MB/s'+(d.savedTo?' · Saved in '+d.savedTo:'');
    hist.push(d.speed||0);drawShareGraph();
@@ -1417,6 +1457,16 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
   }else if(d.state==='idle'){
    show('#shareProgressCard',false);
   }
+ }
+ // Transfer progress repaints at most about twice a second (a trailing
+ // paint keeps the newest values); state changes apply immediately.
+ window.onShareState=function(json){
+  let d;try{d=JSON.parse(json)}catch(e){return}
+  if(d.state!=='transferring'){if(sharePaintTimer){clearTimeout(sharePaintTimer);sharePaintTimer=null}pendingShareState=null;lastSharePaint=0;applyShareState(d);return}
+  pendingShareState=d;
+  const wait=500-(Date.now()-lastSharePaint);
+  if(wait<=0){lastSharePaint=Date.now();pendingShareState=null;applyShareState(d)}
+  else if(!sharePaintTimer){sharePaintTimer=setTimeout(()=>{sharePaintTimer=null;lastSharePaint=Date.now();const p=pendingShareState;pendingShareState=null;if(p)applyShareState(p)},wait)}
  };
 })();
 </script>
