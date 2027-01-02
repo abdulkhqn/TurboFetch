@@ -1,1 +1,1 @@
-{"uiVersion": 28, "minVersionCode": 58, "sizeBytes": 204827, "sha256": "622aa916c3134983b9dd61562e04531b584d10b1ab0ad2924df02cc34da7fda5", "uiUrl": "https://raw.githubusercontent.com/abdulkhqn/TurboFetch/main/ui/index.html", "notes": "Average speed display, speed benchmark"}
+{"uiVersion": 29, "minVersionCode": 59, "sizeBytes": 207299, "sha256": "65951097418c2cd952f43606915faff5400a62797738e0fb85e521fca6ad53e0", "uiUrl": "https://raw.githubusercontent.com/abdulkhqn/TurboFetch/main/ui/index.html", "notes": "Deep audit fixes: crash, merge, share speed"}
