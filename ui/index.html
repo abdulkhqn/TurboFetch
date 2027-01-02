@@ -602,7 +602,7 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
  <div class="completed-list" id="completedList"><div class="glass empty">Completed downloads will appear here.</div></div>
 </section>
 <section class="screen" id="share">
- <h1 class="heading">Share <span>fast</span></h1><p class="subheading">Send files phone to phone, no internet needed.</p><p class="share-version">TurboFetch v3.6.4</p>
+ <h1 class="heading">Share <span>fast</span></h1><p class="subheading">Send files phone to phone, no internet needed.</p><p class="share-version">TurboFetch v3.6.5</p>
  <div class="share-actions">
   <button class="glass share-big" id="shareSendTab"><span class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg></span><div class="sb-title">Send files</div><div class="sb-desc">Pick one or many files from this phone</div></button>
   <button class="glass share-big" id="shareRecvTab"><span class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></span><div class="sb-title">Receive</div><div class="sb-desc">Get a file from another phone</div></button>
@@ -666,7 +666,7 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
   <div class="glass setting tappable" id="themeRow"><div class="setting-main"><div class="setting-name">Appearance</div><div class="setting-desc">Choose your preferred interface theme.</div></div><button class="pill-btn" id="themeBtn" aria-haspopup="dialog"><svg id="themeBtnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg><span id="themeValue">Dark</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
   <div class="glass setting tappable" id="colorRow"><div class="setting-main"><div class="setting-name">Theme color</div><div class="setting-desc" id="colorDesc">Accent color and Liquid Glass style.</div></div><button class="pill-btn" id="colorBtn" aria-haspopup="dialog"><span class="color-dot" id="colorDot"></span><span id="colorValue">RGB</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
   <div class="glass setting"><div class="setting-main"><div class="setting-name">Liquid Glass</div><div class="setting-desc">Turn the whole app into glass — cards, dock and sheets. Smooth, no heavy blur.</div></div><button class="switch" id="liquidGlassSwitch" role="switch" aria-checked="false" aria-label="Liquid Glass"></button></div>
-  <div class="glass setting tappable" id="updateRow"><div class="setting-main"><div class="setting-name">Check for updates <span class="update-badge" id="updateBadge">New</span></div><div class="setting-desc" id="updateDesc">Current version v3.6.4 · Tap to check</div></div><button class="pill-btn" id="updateBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg><span id="updateVersion">v3.6.4</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
+  <div class="glass setting tappable" id="updateRow"><div class="setting-main"><div class="setting-name">Check for updates <span class="update-badge" id="updateBadge">New</span></div><div class="setting-desc" id="updateDesc">Current version v3.6.5 · Tap to check</div></div><button class="pill-btn" id="updateBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg><span id="updateVersion">v3.6.5</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
   <div class="glass setting"><div class="setting-main"><div class="setting-name">Enable background download</div><div class="setting-desc">Keep downloads running when TurboFetch is closed. When off, downloads pause when you leave the app.</div></div><button class="switch on" id="backgroundSwitch" role="switch" aria-checked="true" aria-label="Enable background download"></button></div>
   <div class="glass setting"><div class="setting-main"><div class="setting-name">Auto retry</div><div class="setting-desc">If a download fails or the connection drops, TurboFetch retries it automatically up to 5 times when the network returns.</div></div><button class="switch on" id="autoRetrySwitch" role="switch" aria-checked="true" aria-label="Auto retry"></button></div>
   <div class="glass setting"><div class="setting-main"><div class="setting-name">Remove sponsor parts</div><div class="setting-desc">YouTube downloads skip the sponsor section automatically (SponsorBlock).</div></div><button class="switch on" id="sponsorSwitch" role="switch" aria-checked="true" aria-label="Remove sponsor parts"></button></div>
@@ -682,7 +682,7 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
   <div class="glass setting tappable bench-row" id="benchmarkRow"><div class="setting-main"><div class="setting-name">Speed benchmark</div><div class="setting-desc">Measure storage, phone and Wi-Fi speed, and see what limits your transfers.</div></div><button class="pill-btn" id="benchmarkBtn"><span id="benchmarkBtnLabel">Run</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button><div class="bench-result" id="benchmarkResult" style="display:none"></div></div>
   <div class="glass setting tappable" id="reportRow"><div class="setting-main"><div class="setting-name">Report a problem</div><div class="setting-desc">Tell us what went wrong. Your report goes straight to the developer.</div></div><button class="pill-btn" id="reportBtn" aria-haspopup="dialog"><span>Report</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
   <div class="glabel">About</div>
-  <div class="glass about-card"><div class="app-logo-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div><div class="about-name">TurboFetch</div><div class="about-version" id="aboutVersion">Version v3.6.4</div><div class="about-tag">Fast multi-part downloads, a built-in browser with ad blocking, and direct file sharing.</div></div>
+  <div class="glass about-card"><div class="app-logo-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div><div class="about-name">TurboFetch</div><div class="about-version" id="aboutVersion">Version v3.6.5</div><div class="about-tag">Fast multi-part downloads, a built-in browser with ad blocking, and direct file sharing.</div></div>
  </div>
 </section>
 </main>
@@ -838,7 +838,7 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
  const playShown=new Set();
  function watchableOf(d){return !!(d.canWatch||((d.state==='paused'||d.state==='failed')&&d.progress>=1))}
  function fileIconBtn(d){const w=watchableOf(d),show=w&&playShown.has(d.id);return `<button type="button" class="file-icon file-icon-btn${w?' watchable':''}${show?' show-play':''}" data-action="fileicon" data-id="${d.id}" aria-label="${show?'Play downloaded part':'File'}"><span class="ic-doc">${iconFile}</span><span class="ic-play">${iconPlay}</span></button>`}
- const fmt=n=>!n?'Size unknown':n>=1024?(n/1024).toFixed(2)+' GB':n>=1?n.toFixed(1)+' MB':Math.max(1,Math.round(n*1024))+' KB';
+ const fmt=n=>{n=Number(n);return(!isFinite(n)||n<=0)?'Size unknown':n>=1024?(n/1024).toFixed(2)+' GB':n>=1?n.toFixed(1)+' MB':Math.max(1,Math.round(n*1024))+' KB'};
  function notify(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1900)}
  function nameFromUrl(raw){try{const u=new URL(raw);let n=decodeURIComponent(u.pathname.split('/').filter(Boolean).pop()||'download-file');return n.length>34?n.slice(0,31)+'…':n}catch{return 'download-file'}}
  function cleanName(d){let n=String((d&&d.name)||'download-file');const dom=String((d&&d.domain)||(d&&d.url)||'');if(/cdninstagram|instagram\.com/i.test(dom)&&!/^Instagram[- ]/i.test(n))return 'Instagram video.mp4';if(/^[A-Za-z0-9_-]{24,}(\.[A-Za-z0-9]{2,5})?$/.test(n.trim()))return 'Instagram video.mp4';if(n.includes('://')){try{n=decodeURIComponent(new URL(n).pathname.split('/').filter(Boolean).pop()||'download-file')}catch(e){}}n=n.split('?')[0].split('#')[0];try{n=decodeURIComponent(n)}catch(e){}return n.trim()||'download-file'}
@@ -860,24 +860,24 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
   $('#completedList').innerHTML=completed.length?completed.map(d=>`<article class="glass completed-card"><div class="file-icon">${iconFile}</div><div class="file-meta"><div class="file-name" title="${esc(cleanName(d))}">${esc(cleanName(d))}</div>${domainOf(d)?`<div class="file-domain">${esc(domainOf(d))}</div>`:''}<div class="file-size">${fmt(d.size)} · Completed · ${esc(d.savedTo||folderPath)}</div></div><span class="tickpop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div class="completed-actions"><button class="small-btn open" data-action="open" data-id="${d.id}">Open</button><button class="small-btn cancel" data-action="delete" data-id="${d.id}">Delete</button></div></article>`).join(''):'<div class="glass empty">Completed downloads will appear here.</div>';
  }
  function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
- function addDownload(raw){try{new URL(raw)}catch{notify('Enter a valid URL');return false}if(window.Android){Android.startDownload(raw);return true}
+ function addDownload(raw){let u;try{u=new URL(raw)}catch{notify('Enter a valid URL');return false}if(u.protocol!=='http:'&&u.protocol!=='https:'){notify('Only http and https links can be downloaded');return false}if(window.Android){Android.startDownload(raw);return true}
   const d={id:nextId++,name:nameFromUrl(raw),size:80+Math.random()*920,progress:0,parts:Array(8).fill(0).map(()=>Math.random()*8),speed:2.1+Math.random()*5.5,eta:'—',state:runningCount()<maxSim?'active':'queued',url:raw,history:[2+Math.random()*3]};active.push(d);render();notify(d.state==='queued'?'Added to queue':'Download started');return true}
  function isYtUrl(raw){try{const h=new URL(raw).hostname.toLowerCase();return h==='youtube.com'||h.endsWith('.youtube.com')||h==='youtu.be'||h.endsWith('.youtu.be')}catch(e){return false}}
- let ytData=null,ytSelected=0,ytSource='';
+ let ytData=null,ytSelected=0,ytSource='',ytPending=0,ytFetchTimer=null;
  function ytError(msg){hideSheet();showConfirm('YouTube problem',msg,'OK',null,'Close')}
  function fmtDur(sec){sec=Number(sec)||0;if(!sec)return '';const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=sec%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')}
- window.onYouTubePartial=function(json){let o;try{o=JSON.parse(json)}catch(e){return}if(!o.ok)return;ytData=o;ytSelected=0;renderYt();showSheet($('#ytSheet'))};
- window.onYouTubeResult=function(json){let o;try{o=JSON.parse(json)}catch(e){ytError('YouTube sent an unreadable answer. Try again.');return}if(!o.ok){if(!ytData)ytError(o.error||'Could not fetch this YouTube video.');return}const prev=ytData&&ytData.qualities&&ytData.qualities[ytSelected]?ytData.qualities[ytSelected].label:null;ytData=o;const idx=prev?(o.qualities||[]).findIndex(x=>x.label===prev):0;ytSelected=idx>=0?idx:0;renderYt();showSheet($('#ytSheet'))};
+ window.onYouTubePartial=function(json){if(!ytPending)return;let o;try{o=JSON.parse(json)}catch(e){return}if(!o.ok)return;ytData=o;ytSelected=0;renderYt();showSheet($('#ytSheet'))};
+ window.onYouTubeResult=function(json){if(!ytPending)return;ytPending=0;clearTimeout(ytFetchTimer);let o;try{o=JSON.parse(json)}catch(e){ytError('YouTube sent an unreadable answer. Try again.');return}if(!o.ok){if(!ytData)ytError(o.error||'Could not fetch this YouTube video.');return}const prev=ytData&&ytData.qualities&&ytData.qualities[ytSelected]?ytData.qualities[ytSelected].label:null;ytData=o;const idx=prev?(o.qualities||[]).findIndex(x=>x.label===prev):0;ytSelected=idx>=0?idx:0;renderYt();showSheet($('#ytSheet'))};
  function renderYt(){const o=ytData;if(!o)return;const qs=o.qualities||[];const q=qs[ytSelected]||{};$('#ytBody').innerHTML='<div class="yt-thumb-wrap">'+(o.thumbnail?'<img class="yt-thumb" src="'+esc(o.thumbnail)+'" alt="">':'')+(o.duration?'<span class="yt-dur">'+fmtDur(o.duration)+'</span>':'')+'</div><div class="yt-title">'+esc(o.title||'YouTube video')+'</div><div class="yt-channel">'+esc(o.channel||'')+(o.duration?' · '+fmtDur(o.duration)+' ('+o.duration+' seconds)':'')+'</div><div class="yt-qhead"><b>Choose quality</b><span>'+qs.length+' options'+(o.partial?' · loading more...':'')+'</span></div>'+qs.map((x,i)=>'<button type="button" class="ig-quality'+(i===ytSelected?' selected':'')+'" data-ytq="'+i+'"><span class="ig-radio"></span><span class="ig-q-main"><span class="ig-q-label">'+esc(x.label)+(i===0?' <span class="rec-badge">Best</span>':'')+'</span><div class="ig-q-sub">MP4'+(x.height>=720?' · video + audio merged':'')+'</div></span><span class="yt-size">'+(x.size?fmt(x.size/1048576):'Size unknown')+'</span></button>').join('')+'<div class="yt-range"><label>Start time<input id="ytStart" type="text" inputmode="numeric" placeholder="0:00" value="'+esc(window._ytStart||'')+'"></label><label>End time<input id="ytEnd" type="text" inputmode="numeric" placeholder="Full video" value="'+esc(window._ytEnd||'')+'"></label></div><label class="yt-sponsor"><input id="ytSponsor" type="checkbox" '+(sponsorCutOn?'checked':'')+'><span>Remove sponsor parts</span></label><p class="yt-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/></svg><span>Above 720p, video and audio arrive separately. TurboFetch merges them automatically, so sound is always included.</span></p><button class="primary" id="ytDownloadBtn">Download '+esc(q.label||'')+(q.size?' · ~'+fmt(q.size/1048576):'')+'</button>';document.querySelectorAll('[data-ytq]').forEach(b=>b.addEventListener('click',()=>{window._ytStart=($('#ytStart')||{}).value||'';window._ytEnd=($('#ytEnd')||{}).value||'';ytSelected=Number(b.dataset.ytq);renderYt()}));const db=$('#ytDownloadBtn');if(db)db.addEventListener('click',()=>{const x=qs[ytSelected];if(!x)return;const clean=String(o.title||'YouTube video').replace(/[\\/:*?"<>|]/g,'').trim().slice(0,80)||'YouTube video';const name=clean+' ('+x.label+')'+(x.audioOnly?'.mp3':'.mp4');const st=parseTime(($('#ytStart')||{}).value),en=parseTime(($('#ytEnd')||{}).value);if(st<0||en<0||(en>0&&en<=st)){notify('Check the start and end time');return}const sp=!!(($('#ytSponsor')||{}).checked);hideSheet();if(window.Android&&Android.startYouTubeDownload3){Android.startYouTubeDownload3(x.url,x.audioUrl||'',name,ytSource,x.audioOnly?'audio':String(x.height||720),x.size||0,!!x.audioOnly,st,en,sp);notify('Download started')}else if(window.Android&&Android.startYouTubeDownload2){Android.startYouTubeDownload2(x.url,x.audioUrl||'',name,ytSource,x.audioOnly?'audio':String(x.height||720),x.size||0,!!x.audioOnly);notify('Download started')}else if(window.Android&&Android.startYouTubeDownload){Android.startYouTubeDownload(x.url,x.audioUrl||'',name);notify('Download started')}else notify('Open in TurboFetch app to download')})}
  function ytIdOf(raw){const m=String(raw).match(/(?:[?&]v=|youtu\.be\/|shorts\/|live\/|embed\/)([A-Za-z0-9_-]{6,})/);return m?m[1]:''}
  function parseTime(s){s=String(s||'').trim();if(!s)return 0;if(/^\d+(\.\d+)?$/.test(s))return Number(s);const p=s.split(':').map(Number);if(p.some(isNaN))return -1;return p.reduce((a,b)=>a*60+b,0)}
- function fetchYt(raw){ytData=null;ytSource=raw;const id=ytIdOf(raw);$('#ytBody').innerHTML=(id?'<div class="yt-thumb-wrap"><img class="yt-thumb" src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt=""></div>':'')+'<div class="ig-loading">Fetching qualities...</div>';showSheet($('#ytSheet'));if(window.Android&&Android.fetchYouTube){Android.fetchYouTube(raw)}else{ytError('YouTube download works in the TurboFetch app. Update the app and try again.')}}
+ function fetchYt(raw){ytData=null;ytSource=raw;const tok=++ytPending;clearTimeout(ytFetchTimer);ytFetchTimer=setTimeout(()=>{if(ytPending===tok){ytPending=0;if(openSheet===$('#ytSheet'))ytError('YouTube took too long to answer. Check your internet and try again.')}},45000);const id=ytIdOf(raw);$('#ytBody').innerHTML=(id?'<div class="yt-thumb-wrap"><img class="yt-thumb" src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt=""></div>':'')+'<div class="ig-loading">Fetching qualities...</div>';showSheet($('#ytSheet'));if(window.Android&&Android.fetchYouTube){Android.fetchYouTube(raw)}else{ytError('YouTube download works in the TurboFetch app. Update the app and try again.')}}
  function isIgUrl(raw){try{const h=new URL(raw).hostname.toLowerCase();return h==='instagram.com'||h.endsWith('.instagram.com')||h==='instagr.am'||h.endsWith('.instagr.am')}catch(e){return false}}
- let igData=null,igSelected=0,igSource='';
+ let igData=null,igSelected=0,igSource='',igPending=0,igFetchTimer=null;
  function igError(msg){hideSheet();showConfirm('Instagram problem',msg,'OK',null,'Close')}
- window.onInstagramResult=function(json){let o;try{o=JSON.parse(json)}catch(e){igError('Instagram sent an unreadable answer. Try again.');return}if(!o.ok){igError(o.error||'Could not fetch this Instagram video.');return}igData=o;igSelected=0;renderIg();showSheet($('#igSheet'))};
+ window.onInstagramResult=function(json){if(!igPending)return;igPending=0;clearTimeout(igFetchTimer);let o;try{o=JSON.parse(json)}catch(e){igError('Instagram sent an unreadable answer. Try again.');return}if(!o.ok){igError(o.error||'Could not fetch this Instagram video.');return}igData=o;igSelected=0;renderIg();showSheet($('#igSheet'))};
  function renderIg(){const o=igData;if(!o)return;const qs=o.qualities||[];$('#igBody').innerHTML='<div class="ig-head">'+(o.thumbnail?'<img class="ig-thumb" src="'+esc(o.thumbnail)+'" alt="">':'')+'<div style="min-width:0"><div class="ig-title">'+esc(o.title||'Instagram video')+'</div>'+(o.username?'<div class="ig-user">@'+esc(o.username)+'</div>':'')+(o.duration?'<div class="ig-user">'+Math.floor(o.duration/60)+':'+String(o.duration%60).padStart(2,'0')+' ('+o.duration+' seconds)</div>':'')+'</div></div>'+qs.map((q,i)=>'<button type="button" class="ig-quality'+(i===igSelected?' selected':'')+'" data-igq="'+i+'"><span class="ig-radio"></span><span class="ig-q-main"><span class="ig-q-label">'+esc(q.label)+(i===0?' <span class="rec-badge">Best</span>':'')+'</span><div class="ig-q-sub">'+(q.width&&q.height?q.width+' x '+q.height+' · ':'')+(q.size?fmt(q.size/1048576):'Size unknown')+'</div></span></button>').join('')+'<button class="primary" id="igDownloadBtn">Download '+(qs[igSelected]?esc(qs[igSelected].label):'')+'</button><p class="ig-note">Public videos only</p>';document.querySelectorAll('[data-igq]').forEach(b=>b.addEventListener('click',()=>{igSelected=Number(b.dataset.igq);renderIg()}));const db=$('#igDownloadBtn');if(db)db.addEventListener('click',()=>{const q=qs[igSelected];if(!q)return;const name='Instagram-'+(o.username||'video')+'-'+(o.code||'')+'-'+q.label+'.mp4';hideSheet();if(window.Android&&Android.startInstagramDownload){Android.startInstagramDownload(q.url,name);notify('Download started')}else notify('Open in TurboFetch app to download')})}
- function fetchIg(raw){igSource=raw;igData=null;$('#igBody').innerHTML='<div class="ig-loading">Fetching video qualities...</div>';showSheet($('#igSheet'));if(window.Android&&Android.fetchInstagram){Android.fetchInstagram(raw)}else{igError('Instagram download works in the TurboFetch app. Update the app and try again.')}}
+ function fetchIg(raw){igSource=raw;igData=null;const tok=++igPending;clearTimeout(igFetchTimer);igFetchTimer=setTimeout(()=>{if(igPending===tok){igPending=0;if(openSheet===$('#igSheet'))igError('Instagram took too long to answer. Check your internet and try again.')}},45000);$('#igBody').innerHTML='<div class="ig-loading">Fetching video qualities...</div>';showSheet($('#igSheet'));if(window.Android&&Android.fetchInstagram){Android.fetchInstagram(raw)}else{igError('Instagram download works in the TurboFetch app. Update the app and try again.')}}
  function start(){const input=$('#url'),raw=input.value.trim();if(!raw){notify('Paste a download link first');input.focus();return}if(isYtUrl(raw)){fetchYt(raw);return}if(isIgUrl(raw)){fetchIg(raw);return}if(addDownload(raw)){input.value='';document.querySelector('#clearUrl').classList.remove('show')}}
  $('#downloadBtn').addEventListener('click',start);$('#url').addEventListener('keydown',e=>{if(e.key==='Enter')start()});
  const screenOrder=['home','completed','share','settings'];let curScreen=0;
@@ -903,8 +903,8 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
  $('#speedApply').addEventListener('click',()=>{let v=Number($('#speedLimit').value);if(!v||v<=0){notify('Enter a valid speed');return}speedCustom=Math.min(9999,Math.round(v*10)/10);$('#speedLimit').value=speedCustom;setSpeedUI();hideSheet();syncSettings();notify('Speed limit: '+speedCustom+' MB/s')});
  setSpeedUI();
  const backdrop=$('#sheetBackdrop');let openSheet=null;
- function showSheet(sheet){if(openSheet&&openSheet!==sheet)openSheet.classList.remove('open');openSheet=sheet;backdrop.classList.add('open');document.body.classList.add('sheet-open');requestAnimationFrame(()=>sheet.classList.add('open'))}
- function hideSheet(){if(openSheet)openSheet.classList.remove('open');backdrop.classList.remove('open');document.body.classList.remove('sheet-open');openSheet=null}
+ let sheetToken=0;function showSheet(sheet){if(!sheet)return;const tok=++sheetToken;if(openSheet&&openSheet!==sheet)openSheet.classList.remove('open');openSheet=sheet;backdrop.classList.add('open');document.body.classList.add('sheet-open');requestAnimationFrame(()=>{if(tok===sheetToken&&openSheet===sheet)sheet.classList.add('open')})}
+ function hideSheet(){sheetToken++;if(openSheet)openSheet.classList.remove('open');backdrop.classList.remove('open');document.body.classList.remove('sheet-open');openSheet=null}
  backdrop.addEventListener('click',hideSheet);
  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',hideSheet));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(browserOpen)closeBrowser();else hideSheet()}});
@@ -1029,13 +1029,13 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
  syncAdShield();
 
  // Check for updates (UI simulation)
- let appVersion='3.6.4',latestVersion='3.6.4',updateState='idle',updateProgress=0,updateTimer=null,autoUpdateOn=true;
+ let appVersion='3.6.5',latestVersion='3.6.5',updateState='idle',updateProgress=0,updateTimer=null,autoUpdateOn=true;
  try{autoUpdateOn=localStorage.getItem('tf-autoupdate')!=='0'}catch(e){}
  const updateIcons={
   download:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>',
   check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>',
   refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg>'};
- function fmtUpdateSize(){if(!updateSizeMb||updateSizeMb<=0)return '';let t=updateSizeMb.toFixed(2);if(t.endsWith('.00'))t=t.slice(0,-3);else if(t.endsWith('0'))t=t.slice(0,-1);return t}
+ function fmtUpdateSize(){const v=Number(updateSizeMb);if(!isFinite(v)||v<=0)return '';let t=v.toFixed(2);if(t.endsWith('.00'))t=t.slice(0,-3);else if(t.endsWith('0'))t=t.slice(0,-1);return t}
  function syncUpdateRow(){
   $('#updateVersion').textContent='v'+appVersion;
   $('#updateSheetSub').textContent='TurboFetch v'+appVersion;const av=$('#aboutVersion');if(av)av.textContent='Version v'+appVersion;
@@ -1047,10 +1047,10 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
   if(updateState==='checking'){
    body.innerHTML='<div class="update-hero"><div class="update-spinner" aria-hidden="true"></div><div><div class="update-hero-title">Checking for updates…</div><div class="update-hero-sub">Looking for the latest TurboFetch version.</div></div></div>';
   }else if(updateState==='uptodate'){
-   body.innerHTML='<div class="update-hero"><div class="update-hero-icon">'+updateIcons.check+'</div><div><div class="update-hero-title">You are up to date</div><div class="update-hero-sub">TurboFetch v'+appVersion+' is the latest version.</div></div></div><button class="update-btn" data-close>Done</button>';
+   body.innerHTML='<div class="update-hero"><div class="update-hero-icon">'+updateIcons.check+'</div><div><div class="update-hero-title">You are up to date</div><div class="update-hero-sub">TurboFetch v'+esc(appVersion)+' is the latest version.</div></div></div><button class="update-btn" data-close>Done</button>';
   }else if(updateState==='available'||updateState==='downloading'||updateState==='downloaded'||updateState==='installing'){
    const downloading=updateState==='downloading',downloaded=updateState==='downloaded',installing=updateState==='installing';
-   body.innerHTML='<div class="update-hero"><div class="update-hero-icon">'+updateIcons.download+'</div><div><div class="update-hero-title">Update available · v'+latestVersion+'</div><div class="update-hero-sub">You have v'+appVersion+' · Download size '+(updateSizeMb?updateSizeMb+' MB':'unknown')+'</div></div></div>'
+   body.innerHTML='<div class="update-hero"><div class="update-hero-icon">'+updateIcons.download+'</div><div><div class="update-hero-title">Update available · v'+esc(latestVersion)+'</div><div class="update-hero-sub">You have v'+esc(appVersion)+' · Download size '+(fmtUpdateSize()?fmtUpdateSize()+' MB':'unknown')+'</div></div></div>'
    +'<div class="changelog"><div class="changelog-title">What is new</div><ul>'+(updateNotes?updateNotes.split(/\n|•/).map(x=>x.trim()).filter(Boolean).map(x=>'<li>'+esc(x)+'</li>').join(''):'<li>TurboFetch update</li>')+'</ul></div>'
    +(downloading||downloaded||installing?'<div class="update-progress"><div class="update-progress-row"><span>'+(installing?'Installing update…':downloaded?'Saved on this phone — no need to download again':'Downloading update…')+'</span><b>'+Math.floor(updateProgress)+'%</b></div><div class="update-bar"><span style="transform:scaleX('+(updateProgress/100)+')"></span></div></div>':'')
    +'<button class="update-btn" id="updateAction"'+(downloading||installing?' disabled':'')+'>'+(installing?'<span class="update-spinner" aria-hidden="true"></span>Installing…':downloaded?updateIcons.check+'Install update':downloading?'Downloading…':updateIcons.download+'Download update')+'</button>'
@@ -1063,7 +1063,7 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
  }
  function checkForUpdates(){
   showSheet($('#updateSheet'));
-  if(window.Android){updateState='checking';renderUpdate();Android.checkForUpdates();return}
+  if(window.Android){updateState='checking';renderUpdate();clearTimeout(updateTimer);updateTimer=setTimeout(()=>{if(updateState==='checking'){updateState='idle';renderUpdate();notify('Update check timed out. Check your internet and try again.')}},30000);Android.checkForUpdates();return}
   if(updateState==='downloading'||updateState==='downloaded'||updateState==='installing'){renderUpdate();return}
   updateState='checking';renderUpdate();
   clearTimeout(updateTimer);
@@ -1076,7 +1076,7 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
   updateTimer=setInterval(()=>{updateProgress=Math.min(100,updateProgress+3+Math.random()*7);if(updateProgress>=100){clearInterval(updateTimer);updateState='downloaded'}renderUpdate()},160);
  }
  function installUpdate(){
-  if(window.Android){updateState='installing';renderUpdate();Android.installUpdate();return}
+  if(window.Android){updateState='installing';renderUpdate();clearTimeout(updateTimer);updateTimer=setTimeout(()=>{if(updateState==='installing'){updateState='downloaded';renderUpdate()}},60000);Android.installUpdate();return}
   updateState='installing';renderUpdate();
   clearTimeout(updateTimer);
   updateTimer=setTimeout(()=>{appVersion=latestVersion;updateState='uptodate';updateProgress=0;renderUpdate();notify('Updated to TurboFetch v'+appVersion)},1500);
@@ -1086,14 +1086,14 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
  let reportCategory='Download',reportSending=false;
  $('#selfTestRow').addEventListener('click',()=>{if(window.Android&&Android.startSelfTest){try{Android.startSelfTest();notify('Self Test started: downloading 1080p test video');const h=document.querySelector('[data-screen="home"]');if(h)h.click()}catch(e){notify('Self Test could not start')}}else notify('Self Test is available in the TurboFetch app')});
 
- let benchmarkRunning=false;
+ let benchmarkRunning=false,benchmarkTimer=null;
  function benchVal(v){return (typeof v==='number'&&isFinite(v)&&v>0)?v.toFixed(1)+' MB/s':'Not available'}
  function setBenchmarkRunning(on,label){benchmarkRunning=on;const b=$('#benchmarkBtn');if(b)b.disabled=on;const l=$('#benchmarkBtnLabel');if(l)l.textContent=label}
- function benchmarkGo(){if(benchmarkRunning)return;const box=$('#benchmarkResult');if(window.Android&&Android.startBenchmark){let started=false;try{started=Android.startBenchmark()}catch(e){}if(started===false){notify('Benchmark is already running');return}setBenchmarkRunning(true,'Running...');if(box){box.style.display='';box.innerHTML='<div class="bench-status">Starting benchmark...</div>'}}else notify('Speed benchmark is available in the TurboFetch app')}
+ function benchmarkGo(){if(benchmarkRunning)return;const box=$('#benchmarkResult');if(window.Android&&Android.startBenchmark){let started=false;try{started=Android.startBenchmark()}catch(e){}if(started===false){notify('Benchmark is already running');return}setBenchmarkRunning(true,'Running...');clearTimeout(benchmarkTimer);benchmarkTimer=setTimeout(()=>{if(benchmarkRunning){setBenchmarkRunning(false,'Run again');const b2=$('#benchmarkResult');if(b2){b2.style.display='';b2.innerHTML='<div class="bench-status">Benchmark timed out. Please try again.</div>'}}},180000);if(box){box.style.display='';box.innerHTML='<div class="bench-status">Starting benchmark...</div>'}}else notify('Speed benchmark is available in the TurboFetch app')}
  $('#benchmarkRow').addEventListener('click',benchmarkGo);
  window.onBenchmarkResult=function(json){let d;try{d=typeof json==='string'?JSON.parse(json):json}catch(e){return}const box=$('#benchmarkResult');if(!box||!d)return;box.style.display='';
   if(d.state==='running'){setBenchmarkRunning(true,'Running...');box.innerHTML='<div class="bench-status">'+esc(d.message||'Running benchmark...')+'</div>';return}
-  setBenchmarkRunning(false,'Run again');
+  clearTimeout(benchmarkTimer);setBenchmarkRunning(false,'Run again');
   if(d.state==='error'){box.innerHTML='<div class="bench-status">'+esc(d.message||'Benchmark could not finish. Please try again.')+'</div>';return}
   const wifi=(typeof d.wifiLinkMbps==='number'&&d.wifiLinkMbps>0)?(d.wifiLinkMbps+' Mbps'+(d.wifiBand?' · '+d.wifiBand:'')+(d.wifiFrequencyMhz>0?' ('+d.wifiFrequencyMhz+' MHz)':'')):'Not available';
   const line=(label,value)=>'<div class="bench-line"><span>'+label+'</span><b>'+esc(value)+'</b></div>';
@@ -1233,7 +1233,7 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
    const data=JSON.parse(json);
    updateDualNet(data.dualNet);
    const nextActive=data.active||[],nextCompleted=data.completed||[];
-   const sig=nextActive.map(d=>d.id+':'+d.state+':'+(d.parts?d.parts.length:0)).join(',')+'|'+nextCompleted.map(d=>d.id).join(',');
+   const sig=nextActive.map(d=>d.id+':'+d.state+':'+(d.parts?d.parts.length:0)+':'+(d.canWatch?1:0)+':'+(d.error||'')+':'+(d.status||'')+':'+(d.size||0)+':'+(d.name||'')).join(',')+'|'+nextCompleted.map(d=>d.id+':'+(d.size||0)+':'+(d.savedTo||'')).join(',');
    if(sig===lastNativeSig&&active.length===nextActive.length){
     // Same cards: update values in place and repaint progress only (no jank).
     nextActive.forEach((nd,i)=>{Object.assign(active[i],nd);if(nd.speedInstant===undefined)delete active[i].speedInstant});
@@ -1255,9 +1255,11 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
   try{localStorage.setItem('tf-folder',folderPath)}catch(e){}
   setFolderUI();render();syncSettings();notify('Folder: '+folderPath);
  };
+ window.onOpenUpdate=function(){checkForUpdates()};
  window.onUpdateState=function(json){
   try{
    const o=JSON.parse(json);
+   if(o.state&&o.state!=='checking')clearTimeout(updateTimer);
    if(o.currentVersionName)appVersion=o.currentVersionName;
    if(o.versionName)latestVersion=o.versionName;
    if(o.notes!==undefined)updateNotes=o.notes||'';
@@ -1277,6 +1279,7 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
   }catch(e){}
  };
  window.__tfBack=function(){
+  if($('#confirmBackdrop').classList.contains('open')){hideConfirm();return true}
   if(openSheet){hideSheet();return true}
   if(browserOpen){closeBrowser();return true}
   if(curScreen!==0){goTo(0);return true}
@@ -1295,10 +1298,11 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
  window.TurboFetchNative={render:render,collectSettings:collectSettings,applyNativeSettings:applyNativeSettings};
  if(window.Android){
   try{appVersion=Android.getVersionName()||appVersion}catch(e){}
-  try{applyNativeSettings(JSON.parse(Android.getSettings()))}catch(e){}
+  let settingsOk=false;
+  try{applyNativeSettings(JSON.parse(Android.getSettings()));settingsOk=true}catch(e){}
   nativeReady=true;
   try{window.onNativeDownloads(Android.getDownloads())}catch(e){}
-  syncSettings();syncBatteryRow();
+  if(settingsOk)syncSettings();syncBatteryRow();
  }else{
   nativeReady=true;
  }
@@ -1311,8 +1315,10 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
  const notify=window.__tfNotify||function(m){const t=document.querySelector('#toast');if(t){t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1900)}};
  const showConfirm=window.__tfConfirm||function(t,m,y,fn){if(window.confirm(m)&&fn)fn()};
  const hist=[];
+ let shareSendLock=false,shareSendTimer=null;
+ function unlockShareSend(){shareSendLock=false;clearTimeout(shareSendTimer);const b=document.querySelector('#shareSendBtn');if(b)b.disabled=false}
  let scannedIps='',scannedPrimary='';
- function fmtBytes(n){if(!n)return '0 MB';const mb=n/1048576;return mb>=1024?(mb/1024).toFixed(2)+' GB':mb>=1?mb.toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
+ function fmtBytes(n){n=Number(n);if(!isFinite(n)||n<=0)return '0 MB';const mb=n/1048576;return mb>=1024?(mb/1024).toFixed(2)+' GB':mb>=1?mb.toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
  function drawShareGraph(){
   const c=document.querySelector('#shareGraph');if(!c||hist.length<2)return;
   const ctx=c.getContext('2d'),W=c.width,H=c.height;ctx.clearRect(0,0,W,H);
@@ -1372,9 +1378,10 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
   }catch(e){}
  };
  document.querySelector('#shareSendBtn').addEventListener('click',()=>{
+  if(shareSendLock)return;
   const v=ipCode();if(!v)return;
   hideShareError();
-  if(window.Android&&Android.shareSend){hist.length=0;Android.shareSend(v.ips,v.code)}
+  if(window.Android&&Android.shareSend){shareSendLock=true;const b=document.querySelector('#shareSendBtn');if(b)b.disabled=true;shareSendTimer=setTimeout(unlockShareSend,3000);hist.length=0;Android.shareSend(v.ips,v.code)}
  });
  document.querySelector('#shareTestBtn').addEventListener('click',()=>{
   const v=ipCode();if(!v)return;
@@ -1410,6 +1417,7 @@ body.liquid.light .toast,body.liquid.light .confirm-card{background:linear-gradi
  };
  let lastSharePaint=0,sharePaintTimer=null,pendingShareState=null;
  function applyShareState(d){
+  if(d.state==='error'||d.state==='done'||d.state==='testdone'||d.state==='idle')unlockShareSend();
   if(d.state==='waiting'){
    hideShareError();
    show('#shareRecvCard',true);
